@@ -4,7 +4,7 @@ namespace App\Billing;
 
 use App\Billing\Charge;
 use App\Billing\PaymentFailedException;
-use Stripe\Error\InvalidRequest;
+use Stripe\Exception\InvalidRequestException;
 
 class StripePaymentGateway implements PaymentGateway
 {
@@ -34,7 +34,7 @@ class StripePaymentGateway implements PaymentGateway
 				'amount'			=> $stripeCharge['amount'],
 				'destination'		=> $destinationAccountId
 			]);
-		} catch (InvalidRequest $e) {
+		} catch (InvalidRequestException $e) {
 			throw new PaymentFailedException;
 		}
 	}
